@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
@@ -255,7 +256,7 @@ fun Editor(note: Note, isNew: Boolean, onSave: (Note) -> Unit, onDelete: () -> U
             Spacer(Modifier.height(12.dp))
             Field(body, { body = it }, "Bellik ýaz...",
                 TextStyle(color = ink.copy(alpha = .85f), fontSize = 17.sp, lineHeight = 26.sp),
-                Modifier.fillMaxWidth().height(400.dp))
+                Modifier.fillMaxWidth().heightIn(min = 400.dp))
         }
         Row(
             Modifier.fillMaxWidth().padding(vertical = 16.dp),
