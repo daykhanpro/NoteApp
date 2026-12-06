@@ -17,7 +17,7 @@ object Store {
     private const val KEY = "notes"
 
     fun load(c: Context): List<Note> = try {
-        val a = JSONArray(c.getSharedPreferences("n", 0).getString(KEY, "[]"))
+        val a = JSONArray(c.getSharedPreferences("n", 0).getString(KEY, null) ?: "[]")
         List(a.length()) { i ->
             val o = a.getJSONObject(i)
             Note(o.getLong("id"), o.getString("t"), o.getString("b"), o.getInt("c"), o.getBoolean("p"), o.getLong("m"))
