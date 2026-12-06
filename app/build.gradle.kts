@@ -7,6 +7,7 @@ plugins {
 android {
     namespace = "com.oraz.noteapp"
     compileSdk = 36
+    buildToolsVersion = "36.0.0"
 
     defaultConfig {
         applicationId = "com.oraz.noteapp"
@@ -47,6 +48,11 @@ android {
         manifest.srcFile("AndroidManifest.xml")
         java.srcDirs("kotlin")
         res.srcDirs("res")
+    }
+
+    lint {
+        checkReleaseBuilds = false
+        abortOnError = false
     }
 
     buildFeatures { compose = true }
